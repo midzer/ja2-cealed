@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 project(ja2-cealed LANGUAGES C)
-set(JA2_VERSION "1.0.0-rc.1")    # the only place for the version, also read by tools/package.sh
+set(JA2_VERSION "1.0.0-rc.2")    # the only place for the version, also read by tools/package.sh
 
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type" FORCE)
