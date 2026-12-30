@@ -8,6 +8,7 @@ Paths are relative to `src/`.
 
 | Where | Symptom and cause | Fix |
 |---|---|---|
+| `GameSettings.h`, `GAME_SETTINGS` | `zVersionNumber` had 14 bytes, but the version text needs 15. The last one landed in unused padding, but macOS checks the size in `strcpy` and ended the game at the start | 16 bytes, which takes up the padding. `Ja2.set` stays the same |
 | `SaveLoadScreen.c`, loading and saving the slot list | `memset( &pSaveGameHeader, … )` cleared 432 bytes of the stack instead of the header | Clear the header |
 | `TileEngine/Explosion_Control.c`, `SaveExplosionTableToSaveGameFile`, `LoadExplosionTableFromSavedGameFile` | The explosion queue counter has 1 byte, but 4 were read and written. Loading overwrote the 3 bytes behind it | Go through a 4 byte variable, the file stays the same |
 | `TileEngine/WorldDef.c`, `RecompileLocalMovementCosts` and variants | Signed grid number, so negative numbers at the map edge passed the check and wrote before `gubWorldMovementCosts` | Unsigned like its name says, the existing check now works |

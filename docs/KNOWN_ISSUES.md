@@ -46,6 +46,7 @@ fixing them could change the game. Paths are relative to `src/`.
 | `Tactical/Squads.c`, `SaveSquadInfoToSavedGameFile` | The unused filler bytes contain random memory. Two saves of the same state are therefore not identical |
 | `TileEngine/SaveLoadMap.c` | Each save appends all blood and opened objects of the sector again, until the game is loaded. The file grows, but the result is the same |
 | `SaveLoadScreen.c`, `LoadSavedGameHeader` | Reports success for a file that does not exist |
+| `TacticalAI/NPC.c`, `RefreshNPCScriptRecord` | The loop over the recruitable characters checks `ubNPC` (always `NO_PROFILE`, 200) instead of `ubLoop`, so `gMercProfiles` and `gpBackupNPCQuoteInfoArray` are read past their end (170 entries). Whether their scripts are refreshed depends on that memory. Only happens when loading saved games older than version 88, the current version is 99 |
 
 ## Other
 

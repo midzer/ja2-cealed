@@ -63,7 +63,9 @@ typedef struct
 	//The following are set from the status of the toggle boxes in the Options Screen
 	UINT8				fOptions[ NUM_ALL_GAME_OPTIONS ];
 
-	CHAR8				zVersionNumber[14];
+	// Was 14, one short of czVersionNumber's terminator, which landed in the padding
+	// before the next field.  16 takes up that padding, so the layout of Ja2.set is the same.
+	CHAR8				zVersionNumber[16];
 
 	UINT32			uiSettingsVersionNumber;
 	UINT32			uiMeanwhileScenesSeenFlags;
