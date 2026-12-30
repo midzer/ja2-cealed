@@ -7,7 +7,8 @@ source are kept.
 | System | State |
 |---|---|
 | Linux (64 bit) | Works, demo and full game |
-| Windows (64 bit, MinGW-w64) | Works in Wine 11, demo and full game. Not tested on a real Windows PC yet |
+| Windows XP x64 or newer (64 bit, MinGW-w64) | Works, tested on Windows Vista, 7 and 10 and in Wine 11 |
+| Windows XP or newer (32 bit, MinGW-w64, processor with SSE2) | Works, tested on Windows XP |
 | macOS 11 or newer (Intel and Apple processors) | Builds, not played yet |
 | Android, Web | Planned |
 
@@ -45,8 +46,17 @@ cmake --build --preset windows-release
 ```
 
 The results are `ja2.exe` and `SDL2.dll` in `build/windows-release/bin`. Copy both into the folder that contains `Data`
-and start `ja2.exe`. For the demo use `windows-release-demo`. With `-DCMAKE_CROSSCOMPILING_EMULATOR=/usr/bin/wine` in the first
+and start `ja2.exe`. For the demo use `windows-release-demo`, for a debug build `windows-debug`. With `-DCMAKE_CROSSCOMPILING_EMULATOR=/usr/bin/wine` in the first
 command `ctest --test-dir build/windows-release` runs the small tests in Wine.
+
+This program needs a 64 bit Windows, XP x64 or newer. The presets `windows-x86-release`, `windows-x86-release-demo` and `windows-x86-debug`
+build a 32 bit program for Windows XP and newer. They need `gcc-mingw-w64-i686`, and the path is the folder
+`i686-w64-mingw32` of the SDL2 package:
+
+```
+cmake --preset windows-x86-release -DCMAKE_PREFIX_PATH=$HOME/mingw/SDL2-2.32.10/i686-w64-mingw32
+cmake --build --preset windows-x86-release
+```
 
 ### For macOS
 

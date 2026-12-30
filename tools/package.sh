@@ -1,6 +1,6 @@
 #!/bin/sh
 # Packs one program with its licenses into an archive for the download page.
-# Usage: tools/package.sh <build folder> <linux-x86_64|windows-x86_64|macos-universal> [output folder]
+# Usage: tools/package.sh <build folder> <linux-x86_64|windows-x86_64|windows-x86|macos-universal> [output folder]
 # The program is stripped, the one in the build folder stays as it is.
 set -eu
 
@@ -92,7 +92,16 @@ Debian 12.
 
 END
 		;;
-		windows-*) cat <<END
+		windows-*)
+			case $SYSTEM in
+				windows-x86) NEEDS="Needs Windows XP or newer, 32 or 64 bit, and a processor with SSE2
+(Pentium 4, Athlon 64 or newer)." ;;
+				*)           NEEDS="Needs a 64 bit Windows: XP x64, Server 2003 or newer. For 32 bit systems
+there is the download that ends with windows-x86." ;;
+			esac
+			cat <<END
+
+$NEEDS
 
 Windows may warn about an unknown publisher, because the program is not signed:
 "More info", then "Run anyway".

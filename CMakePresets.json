@@ -38,14 +38,49 @@
             }
         },
         {
+            "name": "windows-debug",
+            "inherits": "base",
+            "displayName": "Windows debug, 64 bit for Server 2003 and newer (MinGW-w64)",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_SYSTEM_NAME": "Windows",
+                "CMAKE_C_COMPILER": "x86_64-w64-mingw32-gcc",
+                "CMAKE_RC_COMPILER": "x86_64-w64-mingw32-windres"
+            }
+        },
+        {
             "name": "windows-release",
             "inherits": "base",
-            "displayName": "Windows release (MinGW-w64)",
+            "displayName": "Windows release, 64 bit for Server 2003 and newer (MinGW-w64)",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release",
                 "CMAKE_SYSTEM_NAME": "Windows",
                 "CMAKE_C_COMPILER": "x86_64-w64-mingw32-gcc",
                 "CMAKE_RC_COMPILER": "x86_64-w64-mingw32-windres"
+            }
+        },
+        {
+            "name": "windows-x86-debug",
+            "inherits": "base",
+            "displayName": "Windows debug, 32 bit for XP and newer (MinGW-w32)",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_SYSTEM_NAME": "Windows",
+                "CMAKE_SYSTEM_PROCESSOR": "x86",
+                "CMAKE_C_COMPILER": "i686-w64-mingw32-gcc",
+                "CMAKE_RC_COMPILER": "i686-w64-mingw32-windres"
+            }
+        },
+        {
+            "name": "windows-x86-release",
+            "inherits": "base",
+            "displayName": "Windows release, 32 bit for XP and newer (MinGW-w32)",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "CMAKE_SYSTEM_NAME": "Windows",
+                "CMAKE_SYSTEM_PROCESSOR": "x86",
+                "CMAKE_C_COMPILER": "i686-w64-mingw32-gcc",
+                "CMAKE_RC_COMPILER": "i686-w64-mingw32-windres"
             }
         },
         {
@@ -81,9 +116,33 @@
             }
         },
         {
+            "name": "windows-debug-demo",
+            "inherits": "windows-debug",
+            "displayName": "Windows debug, 64 bit for Server 2003 and newer (MinGW-w64), demo version",
+            "cacheVariables": {
+                "JA2_DEMO": "ON"
+            }
+        },
+        {
             "name": "windows-release-demo",
             "inherits": "windows-release",
             "displayName": "Windows release (MinGW-w64), demo version",
+            "cacheVariables": {
+                "JA2_DEMO": "ON"
+            }
+        },
+        {
+            "name": "windows-x86-debug-demo",
+            "inherits": "windows-x86-debug",
+            "displayName": "Windows debug, 32 bit for XP and newer (MinGW-w32), demo version",
+            "cacheVariables": {
+                "JA2_DEMO": "ON"
+            }
+        },
+        {
+            "name": "windows-x86-release-demo",
+            "inherits": "windows-x86-release",
+            "displayName": "Windows release, 32 bit for XP and newer (MinGW-w64), demo version",
             "cacheVariables": {
                 "JA2_DEMO": "ON"
             }
@@ -111,8 +170,20 @@
             "configurePreset": "linux-release"
         },
         {
+            "name": "windows-debug",
+            "configurePreset": "windows-debug"
+        },
+        {
             "name": "windows-release",
             "configurePreset": "windows-release"
+        },
+        {
+            "name": "windows-x86-debug",
+            "configurePreset": "windows-x86-debug"
+        },
+        {
+            "name": "windows-x86-release",
+            "configurePreset": "windows-x86-release"
         },
         {
             "name": "macos-release",
@@ -131,8 +202,20 @@
             "configurePreset": "linux-release-demo"
         },
         {
+            "name": "windows-debug-demo",
+            "configurePreset": "windows-debug-demo"
+        },
+        {
             "name": "windows-release-demo",
             "configurePreset": "windows-release-demo"
+        },
+        {
+            "name": "windows-x86-debug-demo",
+            "configurePreset": "windows-x86-debug-demo"
+        },
+        {
+            "name": "windows-x86-release-demo",
+            "configurePreset": "windows-x86-release-demo"
         },
         {
             "name": "macos-release-demo",

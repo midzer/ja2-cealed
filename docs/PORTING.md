@@ -22,6 +22,8 @@ through different pointer types and a `wchar_t` with 2 bytes. GCC and Clang get 
 Optimizing Clang replaces the loop in `SGPwcslen` by a call of `wcslen` of the system, which expects characters with
 4 bytes. `-fno-builtin-wcslen` prevents it.
 
+Release builds use `-O3 -g0 -s` and debug builds `-Og -g`. macOS has no `-s`, the linker of Apple does not know it.
+
 ## Windows (MinGW-w64)
 
 - The libraries of the compiler are linked into `ja2.exe`. `SDL2.dll` is the only DLL, the build copies it next to the
@@ -29,6 +31,12 @@ Optimizing Clang replaces the loop in `SGPwcslen` by a call of `wcslen` of the s
 - `SetRect` and `GetCursorPos` of the game have the names of Windows functions, `SGP/Compat.h` renames
   them, otherwise SDL would call the ones of the game when it is linked into the program.
 - `windows.h` is only included in `SGP/RealFile.c`, where the names that `Compat.h` and `FileMan.h` also define are hidden.
+- The oldest Windows is XP for the 32 bit program, XP x64 and Server 2003 for the 64 bit one. `CMakeLists.txt` sets `_WIN32_WINNT`,
+  so that the headers hide newer functions, and the version of the subsystem in the program file (5.1 or 5.2), which
+  Windows checks before it starts a program. `JA2_WIN32_WINNT` and `JA2_SUBSYSTEM_VERSION` change both.
+- Both programs calculate with SSE2 (`-msse2`, for 32 bit also `-mfpmath=sse`), so they give the same floating point
+  results. The 32 bit one needs a Pentium 4, Athlon 64 or newer. `-mstackrealign` is there because Windows and SDL
+  call it with a stack aligned to 4 bytes.
 - `_wstat64` does not find a folder with a slash at the end, but SDL returns folders like that. `HostStat` removes it.
 
 ## macOS

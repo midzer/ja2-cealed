@@ -31,6 +31,12 @@ if(JA2_DEMO_ADS AND NOT JA2_DEMO)
 endif()
 
 include(cmake/CompilerFlags.cmake)
+# Release builds without debug information and symbols, debug builds optimized as far as
+# the debugger allows. After the options of CMake for the build type, so these win
+add_compile_options("$<$<CONFIG:Release>:-O3;-g0>" "$<$<CONFIG:Debug>:-Og;-g>")
+if(NOT APPLE)
+    add_link_options($<$<CONFIG:Release>:-s>)   # the linker of Apple does not know it
+endif()
 set(SDL2_NO_MWINDOWS ON)    # the tests are console programs
 find_package(SDL2 REQUIRED CONFIG)
 
@@ -39,6 +45,35 @@ if(JA2_STATIC_SDL)
     set(JA2_SDL2 SDL2::SDL2-static)
 endif()
 if(WIN32)
+    # The oldest Windows the program runs on: XP for 32 bit, XP x64 and
+    # Server 2003 for 64 bit. The headers
+    # then hide newer functions, and Windows reads the version of the subsystem from the
+    # program and refuses to start it when its own one is lower
+    if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+        set(winnt 0x0501)
+        set(winnt_major 5)
+        set(winnt_minor 1)
+    else()
+        set(winnt 0x0502)
+        set(winnt_major 5)
+        set(winnt_minor 2)
+    endif()
+    set(JA2_WIN32_WINNT ${winnt} CACHE STRING "Oldest Windows version, as value of _WIN32_WINNT")
+    set(JA2_SUBSYSTEM_VERSION ${winnt_major}.${winnt_minor} CACHE STRING "Oldest Windows version, as major.minor in the program file")
+    if(NOT JA2_SUBSYSTEM_VERSION MATCHES "^([0-9]+)\\.([0-9]+)$")
+        message(FATAL_ERROR "JA2_SUBSYSTEM_VERSION must be like 5.1")
+    endif()
+    add_compile_definitions(_WIN32_WINNT=${JA2_WIN32_WINNT} WINVER=${JA2_WIN32_WINNT})
+    add_link_options(
+        -Wl,--major-subsystem-version=${CMAKE_MATCH_1},--minor-subsystem-version=${CMAKE_MATCH_2}
+        -Wl,--major-os-version=${CMAKE_MATCH_1},--minor-os-version=${CMAKE_MATCH_2})
+    # SSE2 for all floating point, so 32 and 64 bit calculate the same. Without -mfpmath
+    # the 32 bit program would use the x87 unit, which is more precise in between.
+    # Windows and SDL call the 32 bit program with a stack aligned to 4 bytes, SSE needs 16
+    add_compile_options(-msse2)
+    if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+        add_compile_options(-mfpmath=sse -mstackrealign)
+    endif()
     add_link_options(-static)   # no DLLs of the compiler, SDL2.dll is the only one
     if(NOT JA2_STATIC_SDL)
         # Windows looks for it in the folder of the program
